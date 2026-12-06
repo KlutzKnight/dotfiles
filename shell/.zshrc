@@ -4,6 +4,7 @@
 setopt GLOB_DOTS
 setopt EXTENDED_HISTORY
 setopt SHARE_HISTORY
+setopt BANG_HIST
 
 HISTFILE=~/.zsh_history
 HISTSIZE=500
@@ -45,6 +46,7 @@ bindkey -M menuselect '^y' accept-line
 
 bindkey -v
 
+bindkey -M viins ' ' magic-space
 bindkey -M viins '^W' backward-kill-word
 bindkey -M viins '^?' backward-delete-char
 bindkey -M viins '^H' backward-delete-char
