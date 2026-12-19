@@ -29,7 +29,7 @@ order = [ "Top" ]
 
         [[bar.Top.capsule_group]]
         id = "utilities"
-        members = [ "tray", "notifications", "clipboard" ]
+        members = [ "tray", "notifications", "clipboard", "volume" ]
 
         [[bar.Top.capsule_group]]
         id = "wireless"
