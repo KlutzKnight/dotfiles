@@ -14,10 +14,6 @@ $git_status\
 $c\
 $cpp\
 $cmake\
-$golang\
-$gradle\
-$java\
-$maven\
 $rust\
 [](fg:#86BBD8 bg:#06969A)\
 $docker_context\
@@ -29,27 +25,22 @@ ${custom.prompt_bottom}\
 $character\
 """
 
-# Disable the blank line at the start of the prompt
-add_newline = true
-
 # Custom Modules
 [custom.prompt_top]
 command = "printf '┌─'"
 when = true  # Always
-format = "[$output](bold purple)"
+format = "[$output](purple)"
 
 [custom.prompt_middle]
 command = "printf '│'"
 when = true  # Always
-format = "[$output](bold purple)"
+format = "[$output](purple)"
 
 [custom.prompt_bottom]
 command = "printf '╰──'"
 when = true  # Always
-format = "[$output](bold purple)"
+format = "[$output](purple)"
 
-# You can also replace your username with a neat symbol like   or disable this
-# and use the os module below
 [username]
 show_always = true
 style_user = "bg:#9A348E"
@@ -58,7 +49,7 @@ format = '[$user ]($style)'
 
 [os]
 style = "bg:#9A348E"
-disabled = false # Disabled by default
+disabled = false
 
 [os.symbols]
 Arch = "󰣇 "
@@ -66,11 +57,8 @@ Arch = "󰣇 "
 [directory]
 style = "bg:#DA627D"
 format = "[ $path ]($style)"
-truncation_length = 3
 truncation_symbol = "…/"
 
-# Here is how you can shorten some long paths by text replacement
-# similar to mapped_locations in Oh My Posh:
 [directory.substitutions]
 "~" = " "
 "Japanese" = "花"
@@ -83,17 +71,7 @@ truncation_symbol = "…/"
 "Projects" = " "
 "Project" = " "
 "Library" = "󰂺 "
-".config" = " "
-".local" = "󰉋 "
-".cache" = "󰪺 "
-".ssh" = "󰣀 "
 ".git" = "󰊢 "
-"tmp" = "󰪺 "
-# Keep in mind that the order matters. For example:
-# "Important Documents" = " 󰈙 "
-# will not be replaced, because "Documents" was already substituted before.
-# So either put "Important Documents" before "Documents" or use the substituted version:
-# "Important 󰈙 " = " 󰈙 "
 
 [c]
 symbol = " "
@@ -126,24 +104,6 @@ format = '[ $symbol $branch ]($style)'
 [git_status]
 style = "bg:#FCA17D"
 format = '[$all_status$ahead_behind ]($style)'
-
-[golang]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
-[gradle]
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
-[java]
-symbol = " "
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
-
-[maven]
-style = "bg:#86BBD8"
-format = '[ $symbol ($version) ]($style)'
 
 [rust]
 symbol = " "
